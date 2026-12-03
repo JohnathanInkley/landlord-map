@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "mode": "ccod",
+  "snapshot": "October 2026",
+  "stats": {
+    "input_rows": 1319733,
+    "missing_coordinate_rows": 95,
+    "properties": 1057589
+  },
+  "bounds": [
+    [
+      49.9129188,
+      -6.3187148
+    ],
+    [
+      55.7854559,
+      1.7581674
+    ]
+  ],
+  "parts": [
+    {
+      "index": "index-0000.json.gz",
+      "details": "details-0000.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0001.json.gz",
+      "details": "details-0001.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0002.json.gz",
+      "details": "details-0002.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0003.json.gz",
+      "details": "details-0003.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0004.json.gz",
+      "details": "details-0004.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0005.json.gz",
+      "details": "details-0005.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0006.json.gz",
+      "details": "details-0006.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0007.json.gz",
+      "details": "details-0007.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0008.json.gz",
+      "details": "details-0008.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0009.json.gz",
+      "details": "details-0009.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0010.json.gz",
+      "details": "details-0010.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0011.json.gz",
+      "details": "details-0011.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0012.json.gz",
+      "details": "details-0012.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0013.json.gz",
+      "details": "details-0013.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0014.json.gz",
+      "details": "details-0014.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0015.json.gz",
+      "details": "details-0015.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0016.json.gz",
+      "details": "details-0016.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0017.json.gz",
+      "details": "details-0017.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0018.json.gz",
+      "details": "details-0018.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0019.json.gz",
+      "details": "details-0019.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0020.json.gz",
+      "details": "details-0020.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0021.json.gz",
+      "details": "details-0021.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0022.json.gz",
+      "details": "details-0022.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0023.json.gz",
+      "details": "details-0023.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0024.json.gz",
+      "details": "details-0024.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0025.json.gz",
+      "details": "details-0025.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0026.json.gz",
+      "details": "details-0026.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0027.json.gz",
+      "details": "details-0027.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0028.json.gz",
+      "details": "details-0028.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0029.json.gz",
+      "details": "details-0029.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0030.json.gz",
+      "details": "details-0030.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0031.json.gz",
+      "details": "details-0031.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0032.json.gz",
+      "details": "details-0032.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0033.json.gz",
+      "details": "details-0033.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0034.json.gz",
+      "details": "details-0034.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0035.json.gz",
+      "details": "details-0035.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0036.json.gz",
+      "details": "details-0036.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0037.json.gz",
+      "details": "details-0037.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0038.json.gz",
+      "details": "details-0038.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0039.json.gz",
+      "details": "details-0039.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0040.json.gz",
+      "details": "details-0040.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0041.json.gz",
+      "details": "details-0041.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0042.json.gz",
+      "details": "details-0042.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0043.json.gz",
+      "details": "details-0043.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0044.json.gz",
+      "details": "details-0044.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0045.json.gz",
+      "details": "details-0045.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0046.json.gz",
+      "details": "details-0046.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0047.json.gz",
+      "details": "details-0047.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0048.json.gz",
+      "details": "details-0048.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0049.json.gz",
+      "details": "details-0049.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0050.json.gz",
+      "details": "details-0050.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0051.json.gz",
+      "details": "details-0051.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0052.json.gz",
+      "details": "details-0052.json.gz",
+      "count": 17589
+    }
+  ],
+  "fields": [
+    "owning_company",
+    "company_number",
+    "proprietorship_category",
+    "match_method",
+    "title_number"
+  ],
+  "filters": "filters.json.gz",
+  "psc": {
+    "snapshot": "27 November 2026",
+    "graph": {
+      "buckets": 256,
+      "path": "graph/"
+    }
+  }
+}
