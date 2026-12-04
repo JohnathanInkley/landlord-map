@@ -3,9 +3,9 @@
   "mode": "ccod",
   "snapshot": "October 2026",
   "stats": {
-    "input_rows": 1319733,
-    "missing_coordinate_rows": 95,
-    "properties": 1057589
+    "input_rows": 1524240,
+    "missing_coordinate_rows": 114,
+    "properties": 1238185
   },
   "bounds": [
     [
@@ -281,7 +281,52 @@
     {
       "index": "index-0052.json.gz",
       "details": "details-0052.json.gz",
-      "count": 17589
+      "count": 20000
+    },
+    {
+      "index": "index-0053.json.gz",
+      "details": "details-0053.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0054.json.gz",
+      "details": "details-0054.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0055.json.gz",
+      "details": "details-0055.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0056.json.gz",
+      "details": "details-0056.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0057.json.gz",
+      "details": "details-0057.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0058.json.gz",
+      "details": "details-0058.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0059.json.gz",
+      "details": "details-0059.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0060.json.gz",
+      "details": "details-0060.json.gz",
+      "count": 20000
+    },
+    {
+      "index": "index-0061.json.gz",
+      "details": "details-0061.json.gz",
+      "count": 18185
     }
   ],
   "fields": [
