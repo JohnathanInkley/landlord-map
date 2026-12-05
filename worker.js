@@ -3,7 +3,7 @@
 let rows = [], lat, lon, xs, ys, searchText = [], associations = [], shard, offset;
 let selected = null, selectedIds = null, lastClusters = new Map(), lastView = 0, total = 0;
 const GRID = 4096, cells = new Map();
-let ultimateAssociations = null;
+let ultimateAssociations = null, tribunalPropertyIds=new Set();
 let filterKey = null, filterCount = 0;
 const normal = s => String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const mercY = v => (1-Math.asinh(Math.tan(Math.max(-85,Math.min(85,v))*Math.PI/180))/Math.PI)/2;
@@ -19,7 +19,7 @@ async function readGzip(url) {
   return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
 }
 async function init(m) {
-  total=m.manifest.stats.properties;
+  total=m.manifest.stats.properties;tribunalPropertyIds=new Set(m.tribunalPropertyIds||[]);
   lat=new Float64Array(total); lon=new Float64Array(total); xs=new Float64Array(total); ys=new Float64Array(total);
   shard=new Uint32Array(total); offset=new Uint32Array(total); rows=new Array(total); searchText=new Array(total); associations=new Array(total);
   let index=0;
@@ -44,17 +44,18 @@ async function init(m) {
   postMessage({type:'ready',total});
 }
 function filter(m){
-  const signature=JSON.stringify([m.ownerView,m.names,m.numbers,m.categories]);
+  const signature=JSON.stringify([m.ownerView,m.names,m.numbers,m.categories,m.tribunalOwners,m.tribunalProperties]);
   if(signature===filterKey)return filterCount;
   filterKey=signature;
   const names=new Set(m.names), numbers=new Set(m.numbers), cats=new Set(m.categories);
-  const owner=names.size||numbers.size;
-  if(!owner&&!cats.size){selected=null;selectedIds=null;return filterCount=total;}
+  const owner=names.size||numbers.size;const tOwners=m.tribunalOwners?new Set(m.tribunalOwners.ids):null;const tProps=m.tribunalProperties?new Set(m.tribunalProperties):null;
+  if(!owner&&!cats.size&&!tOwners&&!tProps){selected=null;selectedIds=null;return filterCount=total;}
   selected=new Uint8Array(total); selectedIds=[];
   for(let i=0;i<total;i++){
+    if(tProps&&!tProps.has(i))continue;
     const a=(m.ownerView==='ultimate'&&ultimateAssociations?ultimateAssociations:associations)[i];
     for(let j=0;j<a.length;j+=3){
-      if((!owner||names.has(a[j])||numbers.has(a[j+1]))&&(!cats.size||cats.has(a[j+2]))){selected[i]=1;selectedIds.push(i);break;}
+      if((!owner||names.has(a[j])||numbers.has(a[j+1]))&&(!cats.size||cats.has(a[j+2]))&&(!tOwners||tOwners.has(a[j+(m.tribunalOwners.type==='numbers'?1:0)]))){selected[i]=1;selectedIds.push(i);break;}
     }
   }
   return filterCount=selectedIds.length;
@@ -87,7 +88,7 @@ function render(m){
     const k=`${Math.floor(x*scale)}:${Math.floor(y*scale)}`;
     let c=clusters.get(k);
     if(!c){c={ids:[],x:0,y:0,minA:lat[i],maxA:lat[i],minB:lon[i],maxB:lon[i]};clusters.set(k,c);}
-    c.ids.push(i); c.x+=x;c.y+=y;
+    c.ids.push(i); c.x+=x;c.y+=y;if(tribunalPropertyIds.has(i))c.tribunal=true;
     c.minA=Math.min(c.minA,lat[i]);c.maxA=Math.max(c.maxA,lat[i]);c.minB=Math.min(c.minB,lon[i]);c.maxB=Math.max(c.maxB,lon[i]);
   }
   const x0=Math.max(0,Math.floor(minX*GRID)),x1=Math.min(GRID-1,Math.floor(maxX*GRID));
@@ -98,7 +99,7 @@ function render(m){
   lastClusters=clusters;lastView=m.request;
   let visible=0;
   const result=[];
-  for(const [key,c] of clusters){const n=c.ids.length;visible+=n;result.push({key,n,lat:invY(c.y/n),lon:c.x/n*360-180,bounds:[[c.minA,c.minB],[c.maxA,c.maxB]],same:c.minA===c.maxA&&c.minB===c.maxB,property:n===1?fmt(c.ids[0]):null});}
+  for(const [key,c] of clusters){const n=c.ids.length;visible+=n;result.push({key,n,tribunal:!!c.tribunal,lat:invY(c.y/n),lon:c.x/n*360-180,bounds:[[c.minA,c.minB],[c.maxA,c.maxB]],same:c.minA===c.maxA&&c.minB===c.maxB,property:n===1?fmt(c.ids[0]):null});}
   postMessage({type:'render',request:m.request,count,visible,clusters:result});
 }
 function find(m){
